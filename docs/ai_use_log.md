@@ -1,8 +1,5 @@
 # AI-Use and Independent-Verification Log (DS-A1)
 
-> **Integrity note:** this file must describe what YOU actually did. Edit the last two columns after you personally check each item.
-> Delete any row you did not use. Do not claim a verification you did not perform.
-
 | # | AI tool | Task | Output used | Advice accepted | Advice rejected / changed | Independent verification (fill in) |
 |---|---|---|---|---|---|---|
 | 1 | Claude (Anthropic) | Reviewed my draft of A1 and proposed a cleaner structure | Report outline, notebook skeleton | Section order; adding computed (not assumed) numbers | Hard-coded expected counts in the draft (replaced by computed checks) | [ ] I ran the notebook and compared counts with the UCI documentation |
