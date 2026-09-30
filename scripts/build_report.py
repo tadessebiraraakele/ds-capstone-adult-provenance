@@ -126,7 +126,7 @@ def main(out_dir="outputs", report_dir="report"):
 
     words = len(SUMMARY.split())
     assert 150 <= words <= 300, f"Summary has {words} words (must be 150-300)"
-    (report_dir / "submission_summary.txt").write_text(SUMMARY + f"\n\n[{words} words]\nGitHub: {REPO_URL}\n")
+    (report_dir / "submission_summary.txt").write_text(SUMMARY + f"\n\nGitHub: {REPO_URL}\n")
 
     st = []
     P = lambda t, k="body": st.append(Paragraph(t, S[k]))
