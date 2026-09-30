@@ -280,12 +280,8 @@ def build(out_dir="outputs", report_dir="report"):
       "combination (partial identification + multiverse + PSR) applied to benchmark fairness metrics, so a literature check for closest prior work "
       "is part of A2.")
 
-    # ---- 7-8
-    H1("7. Summary for platform submission")
-    words = len(BR.SUMMARY.split())
-    P(BR.SUMMARY)
-    P(f"({words} words) Repository: {BR.REPO_URL}", small=True)
-    H1("8. Connection to the next assignments")
+    # ---- 7
+    H1("7. Connection to the next assignments")
     T([["Assignment", "Contribution from A1"],
        ["A2 Inference", "Bootstrap and interval estimation for theta(pi); quantify provenance width versus sampling width; extend Pi with the IPUMS reconstruction."],
        ["A3 Regression", "Logistic baseline with intervals across pi; residuals by provenance stratum; choose missing/duplicate handling using the A1 sensitivity results."],

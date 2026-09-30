@@ -1,4 +1,4 @@
-# Tested with Python 3.12. Pin exact versions with `pip freeze > requirements-lock.txt` after your first successful run.
+# Tested with Python 3.12. Pin exact versions with `pip freeze > requirements-lock.txt` after the first successful run.
 numpy>=1.26
 pandas>=2.1
 scikit-learn>=1.3

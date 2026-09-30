@@ -269,11 +269,9 @@ def main(out_dir="outputs", report_dir="report"):
       "novelty is the combination (partial identification + multiverse + PSR) applied to benchmark fairness metrics, so a literature check "
       "for closest prior work is part of A2.")
 
-    # 7 / 8
-    P("7. Summary for platform submission", "h1")
-    P(SUMMARY)
-    P(f"({words} words) Repository: {REPO_URL}", "small")
-    P("8. Connection to the next assignments", "h1")
+    # 7
+    
+    P("7. Connection to the next assignments", "h1")
     rows = [["Assignment", "Contribution from A1"],
             ["A2 Inference", "Bootstrap and interval estimation for theta(pi); quantify provenance width versus sampling width; extend Pi with the IPUMS reconstruction."],
             ["A3 Regression", "Logistic baseline with intervals across pi; residuals by provenance stratum; decide missing/duplicate handling using the A1 sensitivity results."],

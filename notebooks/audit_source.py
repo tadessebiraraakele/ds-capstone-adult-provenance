@@ -1,14 +1,6 @@
 # %% [markdown]
 # # DS-A1 | Data Provenance and Measurement Audit
 # **Dataset:** UCI Adult Income (1994 CPS extract) &nbsp;|&nbsp; **Course:** Data Science &nbsp;|&nbsp; **Capstone thread:** Provenance-conditioned fairness intervals
-#
-# **How to use this notebook:** run it top to bottom (Kernel > Restart & Run All). Every result that goes into your report is
-# saved to `outputs/` automatically. Nothing here is hard-coded from memory: counts, percentages and gaps are all *computed*.
-#
-# **Novel element (your PhD angle):** the unknown preprocessing history of the dataset is treated as a *provenance state* `pi`.
-# Instead of one number per statistic, we report the **range across plausible states** and compare it with ordinary
-# sampling uncertainty through a **Provenance-to-Sampling Ratio (PSR)**.
-
 # %% [markdown]
 # ## 0. Setup
 
@@ -507,7 +499,7 @@ card = {"dataset": "UCI Adult Income (Census Income)", "source": "https://archiv
 print("Saved:", sorted(p.name for p in OUT.iterdir()))
 
 # %% [markdown]
-# ## 7. Build the PDF and Word reports from these results (optional one-click)
+# ## 7. Build the PDF and Word reports from these results
 
 # %%
 try:
@@ -520,12 +512,3 @@ try:
     build_report_docx.main(out_dir=OUT, report_dir=REPORT_DIR)
 except Exception as e:
     print("Reports not built automatically (", e, "). Run:  python scripts/build_report.py  and  python scripts/build_report_docx.py")
-
-# %% [markdown]
-# ## 8. Final checklist before you submit
-# - [ ] Notebook ran top to bottom with no errors (Restart & Run All)
-# - [ ] `data/raw/frozen_hashes.json` exists and is committed to GitHub
-# - [ ] `outputs/` contains tables, figures, `audit_results.json`, `data_card.json`
-# - [ ] `report/DS-A1_report.pdf` and `report/DS-A1_report.docx` regenerated *after* the real run
-# - [ ] `docs/ai_use_log.md` edited so it states only what you personally did and verified
-# - [ ] GitHub tag `a1-v1.0` pushed and the URL pasted into the platform summary

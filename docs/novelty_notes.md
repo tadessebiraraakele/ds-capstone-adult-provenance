@@ -1,4 +1,4 @@
-# Novelty notes (for your PhD framing)
+# Novelty notes
 
 **Proposed model: Provenance-Aware Partial Identification with a Provenance-to-Sampling Ratio (PSR).**
 
@@ -14,8 +14,8 @@ The contribution you can defend is their combination for *benchmark fairness met
 "sensitivity of fairness metrics to preprocessing", "datasheets provenance uncertainty", and read Ding et al. (2021), Fabris et al. (2022).
 
 **Ideas to extend in A2-A6 (pick one, do not do all):**
-- A2: add IPUMS/Folktables reconstruction as a second data anchor; Bayesian model averaging over pi.
-- A3/A4: logistic vs gradient boosting; report equal-opportunity gap intervals over Pi.
-- A6: DAG with a selection node S (filter AGI>100); sensitivity bounds for selection.
 
-**Alternative novel angles if your professor prefers something else:** Rashomon-set fairness intervals; conformal prediction with group-conditional coverage on Adult; benchmark-drift study from Adult (1994) to ACSIncome (2014-2018).
+* A2: add IPUMS/Folktables reconstruction as a second data anchor; Bayesian model averaging over pi.
+* A3/A4: logistic vs gradient boosting; report equal-opportunity gap intervals over Pi.
+* A6: DAG with a selection node S (filter AGI>100); sensitivity bounds for selection.
+

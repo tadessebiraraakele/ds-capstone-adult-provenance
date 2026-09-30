@@ -3,14 +3,12 @@
 **Capstone thread:** *Provenance-conditioned fairness intervals on the UCI Adult dataset.*
 A1 freezes the data, audits it, defines the estimand, and builds the tools (provenance grid + PSR) that A2-A6 reuse.
 
-> **Deadline check:** the assignment says 2026-09-30 16:30 Asia/Shanghai = **14:00 IST (India)** the same day. Confirm the time zone on the platform.
-
 ## What is in this folder
 | Path | What it is |
 |---|---|
 | `notebooks/DS-A1_provenance_audit.ipynb` | The executable notebook (run top to bottom) |
 | `notebooks/audit_source.py` | Same notebook as plain text (easier to diff in Git); `scripts/py_to_ipynb.py` rebuilds the .ipynb |
-| `scripts/` | `build_report.py` (PDF), `build_report_docx.py` (Word), `lineage_fig.py`, `make_synthetic_adult.py` (offline dry run only) |
+| `| `scripts/` | `build_report.py` (PDF), `build_report_docx.py` (Word), `lineage_fig.py` |
 | `report/DS-A1_report.pdf` and `.docx` | The report in PDF and Word. **Both rebuilt automatically with your real numbers when the notebook finishes** (`python scripts/build_report_docx.py` for Word only) |
 | `report/submission_summary.txt` | The 150-300 word platform summary |
 | `docs/` | `data_card.md`, `data_dictionary.csv/.md`, `ai_use_log.md`, `draft_corrections.md`, `novelty_notes.md`, `capstone_roadmap.md` |
@@ -44,12 +42,11 @@ A1 freezes the data, audits it, defines the estimand, and builds the tools (prov
 10. Open `scripts/build_report.py` and replace `STUDENT`, `STUDENT_ID`, `REPO_URL`; re-run `python scripts/build_report.py`.
 11. Read `docs/draft_corrections.md`: it lists what was wrong in the original draft. Make sure you understand each item.
 12. Edit `docs/ai_use_log.md` so that it states exactly what *you* did and verified. Open Ding et al. (2021, arXiv:2108.04884) and the UCI page and confirm the facts you cite.
-13. Add one sentence with your real headline finding to the `SUMMARY` text inside `scripts/build_report.py` (must stay 150-300 words; the builder checks this and rewrites `report/submission_summary.txt`).
-14. Read `docs/novelty_notes.md`; do a short literature search so you can state precisely what is new.
+13. Read `docs/novelty_notes.md`; do a short literature search so you can state precisely what is new.
 
 ## Part D: GitHub and submit (15 minutes)
-15. Create a new **public** (or as instructed) repository on github.com, e.g. `ds-capstone-adult-provenance`.
-16. In the project folder:
+14. Create a new **public** (or as instructed) repository on github.com, e.g. `ds-capstone-adult-provenance`.
+15. In the project folder:
     ```
     git init
     git add .
@@ -61,7 +58,6 @@ A1 freezes the data, audits it, defines the estimand, and builds the tools (prov
     git push origin a1-v1.0
     ```
 17. Save your exact package versions for reproducibility: `pip freeze > requirements-lock.txt`, commit and push again (move the tag: `git tag -f a1-v1.0 && git push -f origin a1-v1.0`).
-18. On https://learn.spaiq.ai upload the PDF, paste the summary, and paste the URL of tag `a1-v1.0` (`https://github.com/<you>/<repo>/releases/tag/a1-v1.0` or the tree URL).
 
 ## Troubleshooting
 | Problem | Fix |
@@ -72,7 +68,3 @@ A1 freezes the data, audits it, defines the estimand, and builds the tools (prov
 | Notebook slow | Set `ADULT_N_BOOT=100` (environment variable) for a quick test; use 200+ for the final run. |
 | PDF has `[Your Name]` | Edit constants in `scripts/build_report.py` (step 10). |
 
-## Honest limits of this package
-- The notebook was tested end to end on **synthetic** data in the exact UCI format (no internet in the build environment), so its logic is verified but the **real numbers are yours to generate**.
-- The 32-state grid is an inner bound of all possible preprocessing histories.
-- The sex-gap decomposition is descriptive, not causal.

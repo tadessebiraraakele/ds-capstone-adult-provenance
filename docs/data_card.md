@@ -20,4 +20,4 @@
 | Provenance gaps | UCI names no CPS variables (Ding et al., 2021 needed a reconstruction to identify the source); recoding/anonymisation undocumented; sampling stratification not fully documented |
 | Intended use here | Provenance audit; fairness-metric sensitivity; methodological research |
 | Prohibited uses | Causal claims education -> income; statements about today's population; normative valuation of individuals; treating fairness metrics as exact; unqualified representativeness claims |
-| Maintainer of this card | [Your name], DS-A1 |
+| Maintainer of this card | TADESSE BIRARA AKELE, DS-A1 |
