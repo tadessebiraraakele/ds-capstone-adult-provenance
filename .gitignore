@@ -1,0 +1,10 @@
+.venv/
+__pycache__/
+.ipynb_checkpoints/
+data/raw/*
+!data/raw/frozen_hashes.json
+data/synthetic_raw/
+outputs_synthetic/
+.DS_Store
+notebooks/dry_run_executed.ipynb
+environment-local.yml

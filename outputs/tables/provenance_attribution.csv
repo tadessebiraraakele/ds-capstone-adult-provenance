@@ -1,0 +1,21 @@
+metric,dimension,mean_abs_change
+Overall P(>50K),scope,0.001022305364210321
+Overall P(>50K),missing,0.008304483434462594
+Overall P(>50K),dups,0.0001223823671350644
+Overall P(>50K),topcode,0.0037703942511030635
+Overall P(>50K),weight,0.0019148263339641997
+"Sex gap (M-F), raw",scope,0.001256104335635921
+"Sex gap (M-F), raw",missing,0.004038086864485714
+"Sex gap (M-F), raw",dups,2.5801029911910398e-05
+"Sex gap (M-F), raw",topcode,0.002558268669008835
+"Sex gap (M-F), raw",weight,0.0034587504118060875
+"Race gap (White-Black), raw",scope,0.0036643392542876248
+"Race gap (White-Black), raw",missing,0.0017519673167621305
+"Race gap (White-Black), raw",dups,9.819134818716407e-05
+"Race gap (White-Black), raw",topcode,0.0018785791010535909
+"Race gap (White-Black), raw",weight,0.004279063617983591
+"Sex gap (M-F), adjusted*",scope,0.00022402183393703187
+"Sex gap (M-F), adjusted*",missing,0.006717641699683544
+"Sex gap (M-F), adjusted*",dups,2.7964822176346216e-05
+"Sex gap (M-F), adjusted*",topcode,0.00027898802608424325
+"Sex gap (M-F), adjusted*",weight,0.003858755985427044

@@ -1,0 +1,434 @@
+{
+  "seed": 20260930,
+  "python": "3.12.14",
+  "pandas": "3.0.6",
+  "checks": {
+    "schema_range": [
+      {
+        "check": "Column names/order match UCI documentation",
+        "passed": true,
+        "detail": "['age', 'workclass', 'fnlwgt', 'education', 'education-num', 'marital-status', 'occupation', 'relationship', 'race', 'sex', 'capital-gain', 'capital-loss', 'hours-per-week', 'native-country', 'income']"
+      },
+      {
+        "check": "Numeric columns are numeric",
+        "passed": true,
+        "detail": ""
+      },
+      {
+        "check": "Label has exactly two classes",
+        "passed": true,
+        "detail": "<StringArray>\n['<=50K', '>50K']\nLength: 2, dtype: str"
+      },
+      {
+        "check": "Published counts: 48,842 total",
+        "passed": true,
+        "detail": "observed 48,842"
+      },
+      {
+        "check": "Published counts: 32,561 train / 16,281 test",
+        "passed": true,
+        "detail": "observed 32,561 / 16,281"
+      },
+      {
+        "check": "Range: age",
+        "passed": true,
+        "detail": "observed 17 to 90; 0 rows outside"
+      },
+      {
+        "check": "Range: fnlwgt",
+        "passed": true,
+        "detail": "observed 12285 to 1490400; 0 rows outside"
+      },
+      {
+        "check": "Range: hours-per-week",
+        "passed": true,
+        "detail": "observed 1 to 99; 0 rows outside"
+      },
+      {
+        "check": "Range: capital-gain",
+        "passed": true,
+        "detail": "observed 0 to 99999; 0 rows outside"
+      },
+      {
+        "check": "Range: capital-loss",
+        "passed": true,
+        "detail": "observed 0 to 4356; 0 rows outside"
+      },
+      {
+        "check": "Range: education-num",
+        "passed": true,
+        "detail": "observed 1 to 16; 0 rows outside"
+      }
+    ]
+  },
+  "sha256_files": {
+    "adult.data": "5b00264637dbfec36bdeaab5676b0b309ff9eb788d63554ca0a249491c86603d",
+    "adult.test": "a2a9044bc167a35b2361efbabec64e89d69ce82d9790d2980119aac5fd7e9c05",
+    "adult.names": "c248284c0b5de30c9e1958d6cdd168a34a654758b620e68f46aefa83fc0a576a"
+  },
+  "sha256_combined": "a5a629ae7c8674b28f15d12c04345e3420bbea8981c9c7f8344231c1c0474b68",
+  "frozen_utc": "2026-09-30T12:48:27+00:00",
+  "missingness_pct": {
+    "workclass": 5.73,
+    "occupation": 5.75,
+    "native-country": 1.75
+  },
+  "missingness_vs_target": [
+    {
+      "column": "workclass",
+      "rate_>50K_if_missing": 0.0947,
+      "rate_>50K_if_observed": 0.2481,
+      "share_missing_train": 0.0564,
+      "share_missing_test": 0.0591
+    },
+    {
+      "column": "occupation",
+      "rate_>50K_if_missing": 0.0943,
+      "rate_>50K_if_observed": 0.2481,
+      "share_missing_train": 0.0566,
+      "share_missing_test": 0.0593
+    },
+    {
+      "column": "native-country",
+      "rate_>50K_if_missing": 0.2567,
+      "rate_>50K_if_observed": 0.239,
+      "share_missing_train": 0.0179,
+      "share_missing_test": 0.0168
+    }
+  ],
+  "duplicates": {
+    "combined": 52,
+    "train": 24,
+    "test": 5,
+    "conflicting_label_groups": 5,
+    "train_test_overlap_rows": 23
+  },
+  "anomalies": {
+    "age_below_17": 0,
+    "age_equals_90 (top-code?)": 55,
+    "capital_gain_equals_99999 (top-code?)": 244,
+    "hours_equals_99": 137,
+    "capital_gain_and_loss_both_positive": 0,
+    "education->education-num inconsistent": 0,
+    "education-num->education inconsistent": 0,
+    "Husband recorded as Female": 1,
+    "Wife recorded as Male": 3
+  },
+  "base_rates": [
+    {
+      "group": "ALL",
+      "n": 48842,
+      "rate_unweighted": 0.2393,
+      "rate_weighted": 0.2378
+    },
+    {
+      "group": "sex=Female",
+      "n": 16192,
+      "rate_unweighted": 0.1093,
+      "rate_weighted": 0.1084
+    },
+    {
+      "group": "sex=Male",
+      "n": 32650,
+      "rate_unweighted": 0.3038,
+      "rate_weighted": 0.2999
+    },
+    {
+      "group": "race=Amer-Indian-Eskimo",
+      "n": 470,
+      "rate_unweighted": 0.117,
+      "rate_weighted": 0.1215
+    },
+    {
+      "group": "race=Asian-Pac-Islander",
+      "n": 1519,
+      "rate_unweighted": 0.2693,
+      "rate_weighted": 0.2785
+    },
+    {
+      "group": "race=Black",
+      "n": 4685,
+      "rate_unweighted": 0.1208,
+      "rate_weighted": 0.1233
+    },
+    {
+      "group": "race=Other",
+      "n": 406,
+      "rate_unweighted": 0.1232,
+      "rate_weighted": 0.1246
+    },
+    {
+      "group": "race=White",
+      "n": 41762,
+      "rate_unweighted": 0.254,
+      "rate_weighted": 0.2543
+    },
+    {
+      "group": "split=train",
+      "n": 32561,
+      "rate_unweighted": 0.2408,
+      "rate_weighted": 0.2386
+    },
+    {
+      "group": "split=test",
+      "n": 16281,
+      "rate_unweighted": 0.2362,
+      "rate_weighted": 0.2362
+    }
+  ],
+  "leakage_screen": [
+    {
+      "feature": "relationship",
+      "single_feature_AUC": 0.778,
+      "flag": "ok"
+    },
+    {
+      "feature": "marital-status",
+      "single_feature_AUC": 0.768,
+      "flag": "ok"
+    },
+    {
+      "feature": "occupation",
+      "single_feature_AUC": 0.728,
+      "flag": "ok"
+    },
+    {
+      "feature": "education-num",
+      "single_feature_AUC": 0.715,
+      "flag": "ok"
+    },
+    {
+      "feature": "education",
+      "single_feature_AUC": 0.712,
+      "flag": "ok"
+    },
+    {
+      "feature": "age",
+      "single_feature_AUC": 0.707,
+      "flag": "ok"
+    },
+    {
+      "feature": "hours-per-week",
+      "single_feature_AUC": 0.673,
+      "flag": "ok"
+    },
+    {
+      "feature": "sex",
+      "single_feature_AUC": 0.616,
+      "flag": "ok"
+    },
+    {
+      "feature": "capital-gain",
+      "single_feature_AUC": 0.608,
+      "flag": "ok"
+    },
+    {
+      "feature": "workclass",
+      "single_feature_AUC": 0.583,
+      "flag": "ok"
+    },
+    {
+      "feature": "capital-loss",
+      "single_feature_AUC": 0.553,
+      "flag": "ok"
+    },
+    {
+      "feature": "race",
+      "single_feature_AUC": 0.536,
+      "flag": "ok"
+    },
+    {
+      "feature": "fnlwgt",
+      "single_feature_AUC": 0.519,
+      "flag": "ok"
+    },
+    {
+      "feature": "native-country",
+      "single_feature_AUC": 0.518,
+      "flag": "ok"
+    }
+  ],
+  "sex_gap_decomposition": [
+    {
+      "model": "M0  sex only (= raw gap)",
+      "AME_male_minus_female": 0.1945,
+      "share_of_raw_gap_remaining": 1.0
+    },
+    {
+      "model": "M1  + age, hours-per-week",
+      "AME_male_minus_female": 0.1518,
+      "share_of_raw_gap_remaining": 0.7806
+    },
+    {
+      "model": "M2  + education-num",
+      "AME_male_minus_female": 0.1497,
+      "share_of_raw_gap_remaining": 0.7696
+    },
+    {
+      "model": "M3  + relationship",
+      "AME_male_minus_female": 0.0772,
+      "share_of_raw_gap_remaining": 0.397
+    },
+    {
+      "model": "M4  + occupation, workclass",
+      "AME_male_minus_female": 0.0773,
+      "share_of_raw_gap_remaining": 0.3976
+    }
+  ],
+  "psr": [
+    {
+      "metric": "Overall P(>50K)",
+      "baseline": 0.23928176569346055,
+      "prov_min": 0.23403246223211185,
+      "prov_max": 0.24904608646604068,
+      "prov_width": 0.015013624233928824,
+      "boot_lo": 0.23539064739363663,
+      "boot_hi": 0.24345849883297163,
+      "boot_width": 0.008067851439335,
+      "PSR": 1.860919768642435
+    },
+    {
+      "metric": "Sex gap (M-F), raw",
+      "baseline": 0.19451574596420296,
+      "prov_min": 0.1890567704544837,
+      "prov_max": 0.20017175909044166,
+      "prov_width": 0.011114988635957945,
+      "boot_lo": 0.18809556948873762,
+      "boot_hi": 0.2010722371590773,
+      "boot_width": 0.01297666767033967,
+      "PSR": 0.8565364327980055
+    },
+    {
+      "metric": "Race gap (White-Black), raw",
+      "baseline": 0.13317577877014827,
+      "prov_min": 0.12471736311977905,
+      "prov_max": 0.13618245769298845,
+      "prov_width": 0.011465094573209406,
+      "boot_lo": 0.12349415994186454,
+      "boot_hi": 0.1422843612627806,
+      "boot_width": 0.018790201320916064,
+      "PSR": 0.6101634770909659
+    },
+    {
+      "metric": "Sex gap (M-F), adjusted*",
+      "baseline": 0.14970790652480157,
+      "prov_min": 0.14550241359391444,
+      "prov_max": 0.15669282919703678,
+      "prov_width": 0.011190415603122339,
+      "boot_lo": 0.14246803472074843,
+      "boot_hi": 0.15622525679987567,
+      "boot_width": 0.013757222079127246,
+      "PSR": 0.8134211644442869
+    }
+  ],
+  "n_boot": 200,
+  "attribution": [
+    {
+      "metric": "Overall P(>50K)",
+      "dimension": "scope",
+      "mean_abs_change": 0.001022305364210321
+    },
+    {
+      "metric": "Overall P(>50K)",
+      "dimension": "missing",
+      "mean_abs_change": 0.008304483434462594
+    },
+    {
+      "metric": "Overall P(>50K)",
+      "dimension": "dups",
+      "mean_abs_change": 0.0001223823671350644
+    },
+    {
+      "metric": "Overall P(>50K)",
+      "dimension": "topcode",
+      "mean_abs_change": 0.0037703942511030635
+    },
+    {
+      "metric": "Overall P(>50K)",
+      "dimension": "weight",
+      "mean_abs_change": 0.0019148263339641997
+    },
+    {
+      "metric": "Sex gap (M-F), raw",
+      "dimension": "scope",
+      "mean_abs_change": 0.001256104335635921
+    },
+    {
+      "metric": "Sex gap (M-F), raw",
+      "dimension": "missing",
+      "mean_abs_change": 0.004038086864485714
+    },
+    {
+      "metric": "Sex gap (M-F), raw",
+      "dimension": "dups",
+      "mean_abs_change": 2.5801029911910398e-05
+    },
+    {
+      "metric": "Sex gap (M-F), raw",
+      "dimension": "topcode",
+      "mean_abs_change": 0.002558268669008835
+    },
+    {
+      "metric": "Sex gap (M-F), raw",
+      "dimension": "weight",
+      "mean_abs_change": 0.0034587504118060875
+    },
+    {
+      "metric": "Race gap (White-Black), raw",
+      "dimension": "scope",
+      "mean_abs_change": 0.0036643392542876248
+    },
+    {
+      "metric": "Race gap (White-Black), raw",
+      "dimension": "missing",
+      "mean_abs_change": 0.0017519673167621305
+    },
+    {
+      "metric": "Race gap (White-Black), raw",
+      "dimension": "dups",
+      "mean_abs_change": 9.819134818716407e-05
+    },
+    {
+      "metric": "Race gap (White-Black), raw",
+      "dimension": "topcode",
+      "mean_abs_change": 0.0018785791010535909
+    },
+    {
+      "metric": "Race gap (White-Black), raw",
+      "dimension": "weight",
+      "mean_abs_change": 0.004279063617983591
+    },
+    {
+      "metric": "Sex gap (M-F), adjusted*",
+      "dimension": "scope",
+      "mean_abs_change": 0.00022402183393703187
+    },
+    {
+      "metric": "Sex gap (M-F), adjusted*",
+      "dimension": "missing",
+      "mean_abs_change": 0.006717641699683544
+    },
+    {
+      "metric": "Sex gap (M-F), adjusted*",
+      "dimension": "dups",
+      "mean_abs_change": 2.7964822176346216e-05
+    },
+    {
+      "metric": "Sex gap (M-F), adjusted*",
+      "dimension": "topcode",
+      "mean_abs_change": 0.00027898802608424325
+    },
+    {
+      "metric": "Sex gap (M-F), adjusted*",
+      "dimension": "weight",
+      "mean_abs_change": 0.003858755985427044
+    }
+  ],
+  "provenance_gaps": {
+    "CPS_variable_mapping": "UCI names no CPS variables; Ding et al. (2021) matched 13 of 15 attributes exactly in an IPUMS reconstruction",
+    "Anonymization_and_recoding": "Not documented by the donors",
+    "Filtering_criteria": "Only the donor-reported rule is known: AAGE>16, AGI>100, AFNLWGT>1, HRSWK>0",
+    "Sampling_design": "Weights (fnlwgt) exist, but the exact stratification is not documented in the UCI files",
+    "Income_threshold": "$50K cut-off is a 1994 convention, not a natural boundary"
+  }
+}

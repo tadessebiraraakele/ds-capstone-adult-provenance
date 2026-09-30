@@ -1,0 +1,14 @@
+check,passed,detail
+Column names/order match UCI documentation,True,"['age', 'workclass', 'fnlwgt', 'education', 'education-num', 'marital-status', 'occupation', 'relationship', 'race', 'sex', 'capital-gain', 'capital-loss', 'hours-per-week', 'native-country', 'income']"
+Numeric columns are numeric,True,
+Label has exactly two classes,True,"<StringArray>
+['<=50K', '>50K']
+Length: 2, dtype: str"
+"Published counts: 48,842 total",True,"observed 48,842"
+"Published counts: 32,561 train / 16,281 test",True,"observed 32,561 / 16,281"
+Range: age,True,observed 17 to 90; 0 rows outside
+Range: fnlwgt,True,observed 12285 to 1490400; 0 rows outside
+Range: hours-per-week,True,observed 1 to 99; 0 rows outside
+Range: capital-gain,True,observed 0 to 99999; 0 rows outside
+Range: capital-loss,True,observed 0 to 4356; 0 rows outside
+Range: education-num,True,observed 1 to 16; 0 rows outside

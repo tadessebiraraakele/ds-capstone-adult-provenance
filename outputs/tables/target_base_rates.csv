@@ -1,0 +1,11 @@
+group,n,rate_unweighted,rate_weighted
+ALL,48842,0.2393,0.2378
+sex=Female,16192,0.1093,0.1084
+sex=Male,32650,0.3038,0.2999
+race=Amer-Indian-Eskimo,470,0.117,0.1215
+race=Asian-Pac-Islander,1519,0.2693,0.2785
+race=Black,4685,0.1208,0.1233
+race=Other,406,0.1232,0.1246
+race=White,41762,0.254,0.2543
+split=train,32561,0.2408,0.2386
+split=test,16281,0.2362,0.2362

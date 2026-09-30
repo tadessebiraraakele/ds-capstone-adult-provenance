@@ -1,0 +1,10 @@
+anomaly,rows
+age_below_17,0
+age_equals_90 (top-code?),55
+capital_gain_equals_99999 (top-code?),244
+hours_equals_99,137
+capital_gain_and_loss_both_positive,0
+education->education-num inconsistent,0
+education-num->education inconsistent,0
+Husband recorded as Female,1
+Wife recorded as Male,3

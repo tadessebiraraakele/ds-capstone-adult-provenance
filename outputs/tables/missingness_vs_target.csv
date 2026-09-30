@@ -1,0 +1,4 @@
+column,rate_>50K_if_missing,rate_>50K_if_observed,share_missing_train,share_missing_test
+workclass,0.0947,0.2481,0.0564,0.0591
+occupation,0.0943,0.2481,0.0566,0.0593
+native-country,0.2567,0.239,0.0179,0.0168

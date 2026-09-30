@@ -1,0 +1,6 @@
+model,AME_male_minus_female,share_of_raw_gap_remaining
+M0  sex only (= raw gap),0.1945,1.0
+"M1  + age, hours-per-week",0.1518,0.7806
+M2  + education-num,0.1497,0.7696
+M3  + relationship,0.0772,0.397
+"M4  + occupation, workclass",0.0773,0.3976

@@ -1,0 +1,15 @@
+feature,single_feature_AUC,flag
+relationship,0.778,ok
+marital-status,0.768,ok
+occupation,0.728,ok
+education-num,0.715,ok
+education,0.712,ok
+age,0.707,ok
+hours-per-week,0.673,ok
+sex,0.616,ok
+capital-gain,0.608,ok
+workclass,0.583,ok
+capital-loss,0.553,ok
+race,0.536,ok
+fnlwgt,0.519,ok
+native-country,0.518,ok

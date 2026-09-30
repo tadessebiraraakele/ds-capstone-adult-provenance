@@ -1,0 +1,26 @@
+{
+  "dataset": "UCI Adult Income (Census Income)",
+  "source": "https://archive.ics.uci.edu/dataset/2/adult",
+  "license": "CC BY 4.0 (verify on the UCI page)",
+  "sha256_combined": "a5a629ae7c8674b28f15d12c04345e3420bbea8981c9c7f8344231c1c0474b68",
+  "sha256_files": {
+    "adult.data": "5b00264637dbfec36bdeaab5676b0b309ff9eb788d63554ca0a249491c86603d",
+    "adult.test": "a2a9044bc167a35b2361efbabec64e89d69ce82d9790d2980119aac5fd7e9c05",
+    "adult.names": "c248284c0b5de30c9e1958d6cdd168a34a654758b620e68f46aefa83fc0a576a"
+  },
+  "rows_total": 48842,
+  "rows_train": 32561,
+  "rows_test": 16281,
+  "n_features": 14,
+  "target": "income > 50K",
+  "positive_rate_unweighted": 0.23928176569346055,
+  "positive_rate_fnlwgt_weighted": 0.2377759609645643,
+  "provenance_gaps": {
+    "CPS_variable_mapping": "UCI names no CPS variables; Ding et al. (2021) matched 13 of 15 attributes exactly in an IPUMS reconstruction",
+    "Anonymization_and_recoding": "Not documented by the donors",
+    "Filtering_criteria": "Only the donor-reported rule is known: AAGE>16, AGI>100, AFNLWGT>1, HRSWK>0",
+    "Sampling_design": "Weights (fnlwgt) exist, but the exact stratification is not documented in the UCI files",
+    "Income_threshold": "$50K cut-off is a 1994 convention, not a natural boundary"
+  },
+  "frozen_utc": "2026-09-30T12:48:27+00:00"
+}
