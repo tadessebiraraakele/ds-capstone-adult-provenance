@@ -1,6 +1,14 @@
 # %% [markdown]
 # # DS-A1 | Data Provenance and Measurement Audit
 # **Dataset:** UCI Adult Income (1994 CPS extract) &nbsp;|&nbsp; **Course:** Data Science &nbsp;|&nbsp; **Capstone thread:** Provenance-conditioned fairness intervals
+#
+# **Usage:** run top to bottom (Kernel > Restart & Run All). Every result used in the report is saved to `outputs/`;
+# counts, percentages and gaps are all computed, none are hard-coded.
+#
+# **Novel element:** the unknown preprocessing history of the dataset is treated as a *provenance state* `pi`.
+# Instead of one number per statistic, we report the **range across plausible states** and compare it with ordinary
+# sampling uncertainty through a **Provenance-to-Sampling Ratio (PSR)**.
+
 # %% [markdown]
 # ## 0. Setup
 
@@ -77,7 +85,7 @@ if registry.exists():
     print("Hash check: PASSED (files identical to the frozen version)")
 else:
     frozen = {"sha256": hashes, "frozen_utc": datetime.now(timezone.utc).isoformat(timespec="seconds"),
-              "source": BASE, "note": "Commit this file to GitHub."}
+              "source": BASE, "note": "Frozen SHA-256 hashes of the raw UCI files."}
     registry.write_text(json.dumps(frozen, indent=2))
     print("First run: hashes frozen and saved to", registry)
 
@@ -499,7 +507,7 @@ card = {"dataset": "UCI Adult Income (Census Income)", "source": "https://archiv
 print("Saved:", sorted(p.name for p in OUT.iterdir()))
 
 # %% [markdown]
-# ## 7. Build the PDF and Word reports from these results
+# ## 7. Build the PDF and Word reports from these results (optional one-click)
 
 # %%
 try:

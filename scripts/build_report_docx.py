@@ -197,7 +197,7 @@ def build(out_dir="outputs", report_dir="report"):
     H1("4. Schema, range, missingness, duplicate, anomaly and leakage checks")
     if R:
         H2("4.1 Schema and range")
-        T([["Check", "Passed", "Detail"]] + [[c["check"], "yes" if c["passed"] else "NO", c["detail"][:110]] for c in R["checks"]["schema_range"]],
+        T([["Check", "Passed", "Detail"]] + [[c["check"], "yes" if c["passed"] else "NO", BR.clean_detail(c)[:110]] for c in R["checks"]["schema_range"]],
           [7.0, 1.6, 8.4])
         H2("4.2 Missingness")
         rows = [["Column", "Missing %", "P(>50K) if missing", "P(>50K) if observed"]]
@@ -222,9 +222,9 @@ def build(out_dir="outputs", report_dir="report"):
                 else ". A feature exceeds AUC 0.90; investigate before modelling.")
         P(msg)
     else:
-        P("Populated from the notebook run (schema/range table, missingness by target, duplicates, anomalies, single-feature leakage screen).", small=True)
+        P("Run the notebook to populate this section (schema and range table, missingness by target, duplicates, anomalies, leakage screen).", small=True)
     T([["Leakage type", "Risk", "Mitigation"],
-       ["Target leakage", "Low (to be confirmed by screen)", "No feature directly encodes income; re-check after any feature engineering."],
+       ["Target leakage", "Low (single-feature screen, see 4.5)", "No feature directly encodes income; re-check after any feature engineering."],
        ["Train-test contamination", "Medium", "Duplicates can cross the split; deduplicate before splitting in A3; fix and log the split seed."],
        ["Provenance / selection", "High, untestable", "AGI>100 and undocumented steps may select on income-related variables; handled through the provenance grid."],
        ["Temporal", "n/a", "Cross-sectional 1994 snapshot."]], [3.8, 3.6, 9.6])
@@ -275,7 +275,7 @@ def build(out_dir="outputs", report_dir="report"):
         T(rows, [5.0, 2.2, 4.0, 4.0, 1.8])
         P("*Adjusted for age, hours-per-week and education-num (logistic AME).", small=True)
         IMG(fig / "provenance_multiverse.png", 17.0)
-        P(f"Bootstrap replicates: {R.get('n_boot', 'n/a')}. Which choice matters most is in outputs/tables/provenance_attribution.csv.", small=True)
+        P(f"Bootstrap replicates: {R.get('n_boot', 'n/a')}. Largest single driver of each metric across the grid (mean absolute change when that choice is flipped): {BR.top_drivers(R)}. Full table: outputs/tables/provenance_attribution.csv.", small=True)
     P("<b>Limitations.</b> Pi is not exhaustive; the bootstrap is computed at one baseline state; adjusted gaps are descriptive; the novelty is the "
       "combination (partial identification + multiverse + PSR) applied to benchmark fairness metrics, so a literature check for closest prior work "
       "is part of A2.")

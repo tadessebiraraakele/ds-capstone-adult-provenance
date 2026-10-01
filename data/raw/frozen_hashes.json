@@ -6,5 +6,5 @@
   },
   "frozen_utc": "2026-09-30T12:48:27+00:00",
   "source": "https://archive.ics.uci.edu/ml/machine-learning-databases/adult/",
-  "note": "Commit this file to GitHub."
+  "note": "Frozen SHA-256 hashes of the raw UCI files."
 }

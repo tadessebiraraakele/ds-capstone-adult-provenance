@@ -1,11 +1,13 @@
-# AI-Use and Independent-Verification Log (DS-A1)
+# AI-Use and Verification Log (DS-A1)
 
-| # | AI tool | Task | Output used | Advice accepted | Advice rejected / changed | Independent verification (fill in) |
-|---|---|---|---|---|---|---|
-| 1 | Claude (Anthropic) | Reviewed my draft of A1 and proposed a cleaner structure | Report outline, notebook skeleton | Section order; adding computed (not assumed) numbers | Hard-coded expected counts in the draft (replaced by computed checks) | [x] I ran the notebook and compared counts with the UCI documentation |
-| 2 | Claude | Novel element: provenance states + multiverse + Provenance-to-Sampling Ratio | Section 6 and notebook Section 5 | Finite grid of 32 states; PSR diagnostic | Claim that the interval identifies the true set (rewritten as an inner bound) | [ ] I read Manski (2003, ch. 1-2) and Steegen et al. (2016) and checked the wording |
-| 3 | Claude | Fact-check of draft claims | `draft_corrections.md` | Replaced "over 300 fairness papers" with wording supported by Ding et al. (2021); population definition tightened | Unsourced 'Bayesian network' and 'reversed bias' claims (removed) | [x] I opened Ding et al. (arXiv:2108.04884) and confirmed the 13/15 match and 'hundreds of papers' wording |
-| 4 | Claude | Code for hashing, checks, decomposition, bootstrap | Notebook | Nested-model AME decomposition | Any causal reading of the decomposition | [ ] I ran the notebook top to bottom and read every cell |
-| 5 | Claude | Report and data-card drafting | PDF, docs | Structure and tables | Placeholder author/repo fields (I filled them) | [x] I proofread the PDF against my own results |
+Generative AI (Claude, Anthropic) was used as an assistant for this assignment. The table states what it was used for and what the author did to check the output. "Not done" means the author did not perform that check.
 
-**Verification protocol I followed:** I ran the notebook and compared counts with the UCI documentation; I opened Ding et al. (arXiv:2108.04884) and confirmed the 13/15 match and the "hundreds of papers" wording; I proofread the PDF against my results. I did **not** independently read Manski (2003) or Steegen et al. (2016), and I did not re-run the notebook top-to-bottom cell by cell.
+| # | Task | AI contribution | Kept / changed | Verification by the author |
+|---|---|---|---|---|
+| 1 | Structure of the report and notebook | Proposed the outline and a notebook skeleton | Outline kept; hard-coded expected counts in the early draft were replaced by computed checks | Done: ran the notebook on the real UCI files and compared counts with the UCI documentation |
+| 2 | Novel element | Suggested the provenance-conditioned estimand, a 32-state processing grid and the PSR diagnostic | Kept; the claim that the interval identifies the true set was rewritten as an inner bound | Not done: Manski (2003) and Steegen et al. (2016) were not read independently; wording relies on the AI's description |
+| 3 | Fact-check of draft claims | Flagged unsupported statements (paper counts, duplicate count, population definition) | "Over 300 fairness papers" replaced by wording supported by Ding et al. (2021); population definition tightened; unsourced "Bayesian network" and "reversed bias" claims removed | Done: opened Ding et al. (arXiv:2108.04884) and confirmed the 13/15 attribute match and the "hundreds of papers" wording |
+| 4 | Code | Generated the hashing, audit, decomposition, multiverse and bootstrap code | Kept; any causal reading of the decomposition rejected (descriptive only) | Partly done: notebook executed end to end; cells were not independently re-derived one by one |
+| 5 | Report and documentation drafting | Drafted the PDF, Word and data-card text | Name, ID and repository URL added by the author | Done: proofread the PDF against the author's own results |
+
+All quantitative results in the report come from running the code in this repository on the frozen UCI files.

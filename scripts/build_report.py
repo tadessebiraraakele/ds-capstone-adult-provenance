@@ -17,7 +17,7 @@ from reportlab.platypus import (Image, PageBreak, Paragraph, SimpleDocTemplate, 
 
 STUDENT = "TADESSE BIRARA AKELE"
 STUDENT_ID = "2026A8019427001"
-REPO_URL = "https://github.com/ucastadesse2026-cpu/ds-capstone-adult-provenance/tree/a1-v1.0"
+REPO_URL = "https://github.com/ucastadesse2026-cpu/provenance-aware-fairness-audit/tree/a1-v1.0"
 
 DATA_DICT = [
     ("age", "int", "Age in years", "None", "17-90 (90 may be top-coded)"),
@@ -62,8 +62,25 @@ REFERENCES = [
     "Gebru, T. et al. (2021). Datasheets for datasets. Communications of the ACM, 64(12).",
     "Fabris, A., Messina, S., Silvello, G. & Susto, G. A. (2022). Algorithmic fairness datasets: the story so far. Data Mining and Knowledge Discovery.",
     "Barocas, S., Hardt, M. & Narayanan, A. (2023). Fairness and Machine Learning: Limitations and Opportunities. MIT Press.",
-    "[Add every other source you actually read. Check each reference before submitting.]",
 ]
+
+
+def clean_detail(check):
+    """Readable detail text for the schema/range table (avoids raw pandas reprs)."""
+    name, d = check["check"], check["detail"]
+    if name.startswith("Column names"):
+        return "all 15 columns present, in the documented order" if check["passed"] else d
+    if name.startswith("Label has"):
+        return "classes: <=50K, >50K" if check["passed"] else d
+    return d
+
+
+def top_drivers(R):
+    best = {}
+    for a in R.get("attribution", []):
+        if a["metric"] not in best or a["mean_abs_change"] > best[a["metric"]][1]:
+            best[a["metric"]] = (a["dimension"], a["mean_abs_change"])
+    return "; ".join(f"{m}: {d} ({v:.3f})" for m, (d, v) in best.items()) or "n/a"
 
 
 def _styles():
@@ -126,7 +143,7 @@ def main(out_dir="outputs", report_dir="report"):
 
     words = len(SUMMARY.split())
     assert 150 <= words <= 300, f"Summary has {words} words (must be 150-300)"
-    (report_dir / "submission_summary.txt").write_text(SUMMARY + f"\n\nGitHub: {REPO_URL}\n")
+    (report_dir / "submission_summary.txt").write_text(SUMMARY + f"\n\n[{words} words]\nGitHub: {REPO_URL}\n")
 
     st = []
     P = lambda t, k="body": st.append(Paragraph(t, S[k]))
@@ -185,7 +202,7 @@ def main(out_dir="outputs", report_dir="report"):
     P("4. Schema, range, missingness, duplicate, anomaly and leakage checks", "h1")
     if R:
         P("4.1 Schema and range", "h2")
-        rows = [["Check", "Passed", "Detail"]] + [[c["check"], "yes" if c["passed"] else "NO", c["detail"][:110]] for c in R["checks"]["schema_range"]]
+        rows = [["Check", "Passed", "Detail"]] + [[c["check"], "yes" if c["passed"] else "NO", clean_detail(c)[:110]] for c in R["checks"]["schema_range"]]
         st.append(_table(rows, [7.0, 1.6, 8.4], S))
         P("4.2 Missingness", "h2")
         rows = [["Column", "Missing %", "P(>50K) if missing", "P(>50K) if observed"]]
@@ -208,9 +225,9 @@ def main(out_dir="outputs", report_dir="report"):
           ". No feature approaching AUC 0.90 indicates no obvious direct target leakage." if top[0]["single_feature_AUC"] < 0.9 else
           "A feature exceeds AUC 0.90 in the single-feature screen; investigate before modelling.")
     else:
-        P("Populated from the notebook run (schema/range table, missingness by target, duplicates, anomalies, single-feature leakage screen).", "small")
+        P("Run the notebook to populate this section (schema and range table, missingness by target, duplicates, anomalies, leakage screen).", "small")
     rows = [["Leakage type", "Risk", "Mitigation"],
-            ["Target leakage", "Low (to be confirmed by screen)", "No feature directly encodes income; re-check after any feature engineering."],
+            ["Target leakage", "Low (single-feature screen, see 4.5)", "No feature directly encodes income; re-check after any feature engineering."],
             ["Train-test contamination", "Medium", "Duplicates can cross the split; deduplicate before splitting in A3; fix and log the split seed."],
             ["Provenance / selection", "High, untestable", "AGI>100 and undocumented steps may select on income-related variables; handled through the provenance grid."],
             ["Temporal", "n/a", "Cross-sectional 1994 snapshot."]]
@@ -264,13 +281,12 @@ def main(out_dir="outputs", report_dir="report"):
         st.append(_table(rows, [5.0, 2.2, 4.0, 4.0, 1.8], S))
         P("*Adjusted for age, hours-per-week and education-num (logistic AME).", "small")
         st.append(_img(fig / "provenance_multiverse.png", 16.5))
-        P(f"Bootstrap replicates: {R.get('n_boot', 'n/a')}. Which choice matters most is in outputs/tables/provenance_attribution.csv.", "small")
+        P(f"Bootstrap replicates: {R.get('n_boot', 'n/a')}. Largest single driver of each metric across the grid (mean absolute change when that choice is flipped): {top_drivers(R)}. Full table: outputs/tables/provenance_attribution.csv.", "small")
     P("<b>Limitations.</b> Pi is not exhaustive; the bootstrap is computed at one baseline state; adjusted gaps are descriptive; the "
       "novelty is the combination (partial identification + multiverse + PSR) applied to benchmark fairness metrics, so a literature check "
       "for closest prior work is part of A2.")
 
     # 7
-    
     P("7. Connection to the next assignments", "h1")
     rows = [["Assignment", "Contribution from A1"],
             ["A2 Inference", "Bootstrap and interval estimation for theta(pi); quantify provenance width versus sampling width; extend Pi with the IPUMS reconstruction."],
