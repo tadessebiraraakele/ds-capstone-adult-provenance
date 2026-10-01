@@ -2,7 +2,7 @@
 
 Assignment DS-A1 of a Data Science capstone. The project audits the UCI Adult (Census Income) dataset, a 1994 U.S. Current Population Survey extract, and asks what the file can and cannot support. It then treats the dataset's undocumented preprocessing history as a source of measurable uncertainty.
 
-**Author:** Tadesse Birara Akele (Wollo University)
+**Author:** Tadesse Birara Akele (UCAS)
 
 ## What the project does
 
