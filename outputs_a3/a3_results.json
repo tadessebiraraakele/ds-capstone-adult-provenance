@@ -1,0 +1,187 @@
+{
+  "task": "Regression baseline and diagnostics for predicting income > 50K",
+  "seed": 20260930,
+  "baselines": {
+    "majority_accuracy": 0.7637737239727289,
+    "age_only_auc": 0.6783597431553071
+  },
+  "model_comparison": [
+    {
+      "model": "logistic",
+      "fit_seconds": 1.1,
+      "AUC": 0.9052,
+      "accuracy": 0.8527,
+      "precision": 0.7289,
+      "recall": 0.5991,
+      "f1": 0.6576
+    },
+    {
+      "model": "ridge",
+      "fit_seconds": 5.1,
+      "AUC": 0.9055,
+      "accuracy": 0.8531,
+      "precision": 0.7299,
+      "recall": 0.6001,
+      "f1": 0.6587
+    },
+    {
+      "model": "lasso",
+      "fit_seconds": 40.9,
+      "AUC": 0.9047,
+      "accuracy": 0.8528,
+      "precision": 0.7294,
+      "recall": 0.5993,
+      "f1": 0.658
+    }
+  ],
+  "error_slices": [
+    {
+      "slice": "sex=Female",
+      "n": 5421,
+      "accuracy": 0.929,
+      "AUC": 0.9298,
+      "positive_rate_true": 0.1088,
+      "positive_rate_pred": 0.0766
+    },
+    {
+      "slice": "sex=Male",
+      "n": 10860,
+      "accuracy": 0.8145,
+      "AUC": 0.8816,
+      "positive_rate_true": 0.2998,
+      "positive_rate_pred": 0.2529
+    },
+    {
+      "slice": "race=Amer-Indian-Eskimo",
+      "n": 159,
+      "accuracy": 0.8931,
+      "AUC": 0.9575,
+      "positive_rate_true": 0.1195,
+      "positive_rate_pred": 0.0377
+    },
+    {
+      "slice": "race=Asian-Pac-Islander",
+      "n": 480,
+      "accuracy": 0.8417,
+      "AUC": 0.895,
+      "positive_rate_true": 0.2771,
+      "positive_rate_pred": 0.2438
+    },
+    {
+      "slice": "race=Black",
+      "n": 1561,
+      "accuracy": 0.9103,
+      "AUC": 0.9255,
+      "positive_rate_true": 0.1147,
+      "positive_rate_pred": 0.0852
+    },
+    {
+      "slice": "race=Other",
+      "n": 135,
+      "accuracy": 0.8741,
+      "AUC": 0.9622,
+      "positive_rate_true": 0.1852,
+      "positive_rate_pred": 0.0889
+    },
+    {
+      "slice": "race=White",
+      "n": 13946,
+      "accuracy": 0.8459,
+      "AUC": 0.901,
+      "positive_rate_true": 0.2503,
+      "positive_rate_pred": 0.2074
+    }
+  ],
+  "learning_curve": {
+    "train_sizes": [
+      2604,
+      7293,
+      11982,
+      16670,
+      21359,
+      26048
+    ],
+    "train_auc_mean": [
+      0.9185293752696276,
+      0.9091473154116454,
+      0.9065027638038672,
+      0.9075833584307684,
+      0.9081541451331845,
+      0.908970566733308
+    ],
+    "val_auc_mean": [
+      0.891907838397221,
+      0.9027025215451125,
+      0.9046912916535753,
+      0.9053717720301642,
+      0.9060573317982463,
+      0.9063568833324462
+    ],
+    "final_train_auc": 0.908970566733308,
+    "final_val_auc": 0.9063568833324462,
+    "overfit_gap": 0.002613683400861766
+  },
+  "calibration_error": 0.007394204505232741,
+  "top_coefficients": [
+    {
+      "feature": "occupation_Priv-house-serv",
+      "coef": -2.8175544319602177
+    },
+    {
+      "feature": "marital-status_Married-AF-spouse",
+      "coef": 2.7266822261433057
+    },
+    {
+      "feature": "capital-gain",
+      "coef": 2.329356461596836
+    },
+    {
+      "feature": "native-country_Columbia",
+      "coef": -2.2523016040687343
+    },
+    {
+      "feature": "marital-status_Married-civ-spouse",
+      "coef": 2.225757295842354
+    },
+    {
+      "feature": "workclass_Without-pay",
+      "coef": -2.016132329198728
+    },
+    {
+      "feature": "native-country_Dominican-Republic",
+      "coef": -1.6928296894508263
+    },
+    {
+      "feature": "education_Preschool",
+      "coef": -1.3799547033399344
+    },
+    {
+      "feature": "relationship_Wife",
+      "coef": 1.3464675494531657
+    },
+    {
+      "feature": "native-country_Vietnam",
+      "coef": -1.3221563691457758
+    },
+    {
+      "feature": "native-country_South",
+      "coef": -1.0613571332101719
+    },
+    {
+      "feature": "native-country_Greece",
+      "coef": -1.028406746817586
+    },
+    {
+      "feature": "native-country_Outlying-US(Guam-USVI-etc)",
+      "coef": -1.0009641903702646
+    },
+    {
+      "feature": "education_1st-4th",
+      "coef": 0.9898613990703882
+    },
+    {
+      "feature": "occupation_Farming-fishing",
+      "coef": -0.9875719427079784
+    }
+  ]
+}
