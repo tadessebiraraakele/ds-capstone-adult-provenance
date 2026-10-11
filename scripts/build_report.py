@@ -17,7 +17,7 @@ from reportlab.platypus import (Image, PageBreak, Paragraph, SimpleDocTemplate, 
 
 STUDENT = "TADESSE BIRARA AKELE"
 STUDENT_ID = "2026A8019427001"
-REPO_URL = "https://github.com/ucastadesse2026-cpu/provenance-aware-fairness-audit/tree/a1-v1.0"
+REPO_URL = "https://github.com/tadessebiraraakele/ds-capstone-adult-provenance/tree/a1-v1.0"
 
 DATA_DICT = [
     ("age", "int", "Age in years", "None", "17-90 (90 may be top-coded)"),
