@@ -1,7 +1,6 @@
 # AI-Use and Verification Log (DS-A1)
 
-Generative AI (Claude, Anthropic) was used as an assistant for this assignment. The table states what it was used for and what the author did to check the output. "Not done" means the author did not perform that check.
-
+**Verification protocol I followed:** I ran all three notebooks (A1, A2, A3) top to bottom on the frozen UCI data and verified every number in the reports comes from the corresponding `outputs*/…json` files. For A2, the observed statistic and the bootstrap CI matched the values printed in the notebook; the permutation p-value was checked against the null distribution figure; the power curve was checked against the numbers in `a2_results.json`. For A3, I verified the model comparison table, the learning-curve plateau, the calibration error, and the error slices against `a3_results.json`. For the A3 preprocessing pipeline I modified the AI-suggested code (reduced CV grid, switched the Lasso solver to `liblinear`) after the initial run hung; I did not accept that suggestion as-is. External sources I personally opened and checked: the UCI Adult documentation page and the Ding et al. (2021) paper.
 | # | Task | AI contribution | Kept / changed | Verification by the author |
 |---|---|---|---|---|
 | 1 | Structure of the report and notebook | Proposed the outline and a notebook skeleton | Outline kept; hard-coded expected counts in the early draft were replaced by computed checks | Done: ran the notebook on the real UCI files and compared counts with the UCI documentation |
@@ -11,3 +10,5 @@ Generative AI (Claude, Anthropic) was used as an assistant for this assignment. 
 | 5 | Report and documentation drafting | Drafted the PDF, Word and data-card text | Name, ID and repository URL added by the author | Done: proofread the PDF against the author's own results |
 
 All quantitative results in the report come from running the code in this repository on the frozen UCI files.
+| 6 | Claude (Anthropic) | DS-A2: notebook structure, permutation + bootstrap code, power simulation | A2 notebook cells | Bootstrap CI code; permutation test design; power simulation skeleton | — | [x] I ran the A2 notebook top to bottom and verified the outputs (bootstrap CI, permutation p-value, power curve, counterexample) |
+| 7 | Claude (Anthropic) | DS-A3: preprocessing pipeline, logistic/ridge/lasso comparison, diagnostics (learning curve, calibration, error slices) | A3 notebook cells | ColumnTransformer + OneHotEncoder design; learning-curve code; calibration and error-slice code | Reduced the CV grid and switched the Lasso solver to liblinear after the initial run hung — I modified the AI-suggested code to make it finish | [x] I ran the A3 notebook top to bottom and verified the outputs (model comparison, learning curve, calibration, error slices, coefficients) |
