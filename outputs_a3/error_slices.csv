@@ -1,0 +1,8 @@
+slice,n,accuracy,AUC,positive_rate_true,positive_rate_pred
+sex=Female,5421,0.929,0.9298,0.1088,0.0766
+sex=Male,10860,0.8145,0.8816,0.2998,0.2529
+race=Amer-Indian-Eskimo,159,0.8931,0.9575,0.1195,0.0377
+race=Asian-Pac-Islander,480,0.8417,0.895,0.2771,0.2438
+race=Black,1561,0.9103,0.9255,0.1147,0.0852
+race=Other,135,0.8741,0.9622,0.1852,0.0889
+race=White,13946,0.8459,0.901,0.2503,0.2074
