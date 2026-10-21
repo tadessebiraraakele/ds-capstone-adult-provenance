@@ -1,0 +1,4 @@
+model,AUC,Brier,ECE,Accuracy,Precision,Recall,F1
+logistic,0.9052,0.1017,0.0071,0.8527,0.7289,0.5991,0.6576
+random_forest,0.9131,0.0988,0.0369,0.8606,0.7898,0.5588,0.6545
+gradient_boosting,0.927,0.0879,0.0132,0.8763,0.7912,0.6472,0.712

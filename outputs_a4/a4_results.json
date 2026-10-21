@@ -1,0 +1,264 @@
+{
+  "protocol": "5-fold StratifiedKFold, seed 20260930",
+  "seed": 20260930,
+  "metrics": [
+    {
+      "model": "logistic",
+      "AUC": 0.9052,
+      "Brier": 0.1017,
+      "ECE": 0.0071,
+      "Accuracy": 0.8527,
+      "Precision": 0.7289,
+      "Recall": 0.5991,
+      "F1": 0.6576
+    },
+    {
+      "model": "random_forest",
+      "AUC": 0.9131,
+      "Brier": 0.0988,
+      "ECE": 0.0369,
+      "Accuracy": 0.8606,
+      "Precision": 0.7898,
+      "Recall": 0.5588,
+      "F1": 0.6545
+    },
+    {
+      "model": "gradient_boosting",
+      "AUC": 0.927,
+      "Brier": 0.0879,
+      "ECE": 0.0132,
+      "Accuracy": 0.8763,
+      "Precision": 0.7912,
+      "Recall": 0.6472,
+      "F1": 0.712
+    }
+  ],
+  "auc_differences_vs_logistic": {
+    "random_forest": {
+      "mean_diff": 0.007841677733729758,
+      "ci_low": 0.005909376530205563,
+      "ci_high": 0.009859070528059307
+    },
+    "gradient_boosting": {
+      "mean_diff": 0.021773241339762172,
+      "ci_low": 0.019530814774953574,
+      "ci_high": 0.024074492275231563
+    }
+  },
+  "cost_model": {
+    "c_fp": 1.0,
+    "c_fn": 3.0,
+    "capacity_max": 0.25
+  },
+  "chosen_thresholds": [
+    {
+      "model": "logistic",
+      "threshold": 0.39,
+      "expected_cost": 4808,
+      "pred_rate": 0.2485
+    },
+    {
+      "model": "random_forest",
+      "threshold": 0.37,
+      "expected_cost": 4659,
+      "pred_rate": 0.2484
+    },
+    {
+      "model": "gradient_boosting",
+      "threshold": 0.38,
+      "expected_cost": 4202,
+      "pred_rate": 0.2474
+    }
+  ],
+  "slices": [
+    {
+      "model": "logistic",
+      "slice": "sex=Female",
+      "n": 5421,
+      "accuracy": 0.929,
+      "recall": 0.5254,
+      "pred_rate": 0.0766,
+      "true_rate": 0.1088
+    },
+    {
+      "model": "logistic",
+      "slice": "sex=Male",
+      "n": 10860,
+      "accuracy": 0.8145,
+      "recall": 0.6124,
+      "pred_rate": 0.2529,
+      "true_rate": 0.2998
+    },
+    {
+      "model": "logistic",
+      "slice": "race=Amer-Indian-Eskimo",
+      "n": 159,
+      "accuracy": 0.8931,
+      "recall": 0.2105,
+      "pred_rate": 0.0377,
+      "true_rate": 0.1195
+    },
+    {
+      "model": "logistic",
+      "slice": "race=Asian-Pac-Islander",
+      "n": 480,
+      "accuracy": 0.8417,
+      "recall": 0.6541,
+      "pred_rate": 0.2438,
+      "true_rate": 0.2771
+    },
+    {
+      "model": "logistic",
+      "slice": "race=Black",
+      "n": 1561,
+      "accuracy": 0.9103,
+      "recall": 0.4804,
+      "pred_rate": 0.0852,
+      "true_rate": 0.1147
+    },
+    {
+      "model": "logistic",
+      "slice": "race=Other",
+      "n": 135,
+      "accuracy": 0.8741,
+      "recall": 0.4,
+      "pred_rate": 0.0889,
+      "true_rate": 0.1852
+    },
+    {
+      "model": "logistic",
+      "slice": "race=White",
+      "n": 13946,
+      "accuracy": 0.8459,
+      "recall": 0.6066,
+      "pred_rate": 0.2074,
+      "true_rate": 0.2503
+    },
+    {
+      "model": "random_forest",
+      "slice": "sex=Female",
+      "n": 5421,
+      "accuracy": 0.9334,
+      "recall": 0.4949,
+      "pred_rate": 0.0655,
+      "true_rate": 0.1088
+    },
+    {
+      "model": "random_forest",
+      "slice": "sex=Male",
+      "n": 10860,
+      "accuracy": 0.8243,
+      "recall": 0.5703,
+      "pred_rate": 0.2179,
+      "true_rate": 0.2998
+    },
+    {
+      "model": "random_forest",
+      "slice": "race=Amer-Indian-Eskimo",
+      "n": 159,
+      "accuracy": 0.9119,
+      "recall": 0.3684,
+      "pred_rate": 0.0566,
+      "true_rate": 0.1195
+    },
+    {
+      "model": "random_forest",
+      "slice": "race=Asian-Pac-Islander",
+      "n": 480,
+      "accuracy": 0.8375,
+      "recall": 0.6165,
+      "pred_rate": 0.2271,
+      "true_rate": 0.2771
+    },
+    {
+      "model": "random_forest",
+      "slice": "race=Black",
+      "n": 1561,
+      "accuracy": 0.9225,
+      "recall": 0.4637,
+      "pred_rate": 0.0692,
+      "true_rate": 0.1147
+    },
+    {
+      "model": "random_forest",
+      "slice": "race=Other",
+      "n": 135,
+      "accuracy": 0.8741,
+      "recall": 0.4,
+      "pred_rate": 0.0889,
+      "true_rate": 0.1852
+    },
+    {
+      "model": "random_forest",
+      "slice": "race=White",
+      "n": 13946,
+      "accuracy": 0.8538,
+      "recall": 0.5636,
+      "pred_rate": 0.178,
+      "true_rate": 0.2503
+    },
+    {
+      "model": "gradient_boosting",
+      "slice": "sex=Female",
+      "n": 5421,
+      "accuracy": 0.9412,
+      "recall": 0.5966,
+      "pred_rate": 0.0799,
+      "true_rate": 0.1088
+    },
+    {
+      "model": "gradient_boosting",
+      "slice": "sex=Male",
+      "n": 10860,
+      "accuracy": 0.8439,
+      "recall": 0.6563,
+      "pred_rate": 0.2498,
+      "true_rate": 0.2998
+    },
+    {
+      "model": "gradient_boosting",
+      "slice": "race=Amer-Indian-Eskimo",
+      "n": 159,
+      "accuracy": 0.9434,
+      "recall": 0.6842,
+      "pred_rate": 0.1006,
+      "true_rate": 0.1195
+    },
+    {
+      "model": "gradient_boosting",
+      "slice": "race=Asian-Pac-Islander",
+      "n": 480,
+      "accuracy": 0.85,
+      "recall": 0.6767,
+      "pred_rate": 0.2479,
+      "true_rate": 0.2771
+    },
+    {
+      "model": "gradient_boosting",
+      "slice": "race=Black",
+      "n": 1561,
+      "accuracy": 0.9302,
+      "recall": 0.5587,
+      "pred_rate": 0.0833,
+      "true_rate": 0.1147
+    },
+    {
+      "model": "gradient_boosting",
+      "slice": "race=Other",
+      "n": 135,
+      "accuracy": 0.8963,
+      "recall": 0.48,
+      "pred_rate": 0.0963,
+      "true_rate": 0.1852
+    },
+    {
+      "model": "gradient_boosting",
+      "slice": "race=White",
+      "n": 13946,
+      "accuracy": 0.8702,
+      "recall": 0.6516,
+      "pred_rate": 0.2057,
+      "true_rate": 0.2503
+    }
+  ]
+}
