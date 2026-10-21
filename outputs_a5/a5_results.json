@@ -1,0 +1,103 @@
+{
+  "note": "UCI Adult is cross-sectional. Age is used as a proxy for time.",
+  "seed": 20260930,
+  "rolling_results": [
+    {
+      "origin": 1,
+      "test_band": "30-34",
+      "train_n": 14515,
+      "test_n": 6494,
+      "base_acc": 0.7749,
+      "model_acc": 0.8266,
+      "model_auc": 0.8715,
+      "model_f1": 0.4694
+    },
+    {
+      "origin": 2,
+      "test_band": "35-39",
+      "train_n": 21009,
+      "test_n": 6435,
+      "base_acc": 0.6894,
+      "model_acc": 0.7998,
+      "model_auc": 0.8748,
+      "model_f1": 0.599
+    },
+    {
+      "origin": 3,
+      "test_band": "40-44",
+      "train_n": 27444,
+      "test_n": 5758,
+      "base_acc": 0.6422,
+      "model_acc": 0.7902,
+      "model_auc": 0.8771,
+      "model_f1": 0.6566
+    },
+    {
+      "origin": 4,
+      "test_band": "45-49",
+      "train_n": 33202,
+      "test_n": 4966,
+      "base_acc": 0.6122,
+      "model_acc": 0.7847,
+      "model_auc": 0.8777,
+      "model_f1": 0.675
+    },
+    {
+      "origin": 5,
+      "test_band": "50-54",
+      "train_n": 38168,
+      "test_n": 3805,
+      "base_acc": 0.5982,
+      "model_acc": 0.7687,
+      "model_auc": 0.8622,
+      "model_f1": 0.6628
+    }
+  ],
+  "drift_summary": [
+    {
+      "origin": 1,
+      "train_max_age": 29,
+      "test_age_band": "30-34",
+      "train_n": 14515,
+      "test_n": 6494,
+      "train_pos_rate": 0.05139510850843954,
+      "test_pos_rate": 0.225130890052356
+    },
+    {
+      "origin": 2,
+      "train_max_age": 34,
+      "test_age_band": "35-39",
+      "train_n": 21009,
+      "test_n": 6435,
+      "train_pos_rate": 0.1050978152220477,
+      "test_pos_rate": 0.3106449106449106
+    },
+    {
+      "origin": 3,
+      "train_max_age": 39,
+      "test_age_band": "40-44",
+      "train_n": 27444,
+      "test_n": 5758,
+      "train_pos_rate": 0.15329398046931933,
+      "test_pos_rate": 0.35776311219173323
+    },
+    {
+      "origin": 4,
+      "train_max_age": 44,
+      "test_age_band": "45-49",
+      "train_n": 33202,
+      "test_n": 4966,
+      "train_pos_rate": 0.1887536895367749,
+      "test_pos_rate": 0.3878372935964559
+    },
+    {
+      "origin": 5,
+      "train_max_age": 49,
+      "test_age_band": "50-54",
+      "train_n": 38168,
+      "test_n": 3805,
+      "train_pos_rate": 0.21465625654998952,
+      "test_pos_rate": 0.4018396846254928
+    }
+  ]
+}
